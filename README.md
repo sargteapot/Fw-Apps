@@ -8,3 +8,6 @@ The storefront is designed for GitHub Pages and links to stable APK release asse
 
 ## Falcon Blue literary edition
 The collection uses the FW Author palette, serif headlines, illustrated CSS book covers, responsive cards and explicit stable/preview/alpha release labels. Sales Tracker is in early development; a public v0.5.1 APK is available. Fuel Tracker is alpha (source version 0.2-alpha at 2026-12-09); no public release APK was found. Product maturity is explicit in apps.js (early flag) and does not automatically change when a GitHub release is marked non-prerelease. The catalogue enables downloads only when an eligible release asset exists. No debug artifacts are offered. Keep release fallbacks current in apps.js.
+
+## FW Speedometer
+Added 9 December 2026: GPS speedometer, alpha v0.5-alpha, published release APK (code 5). The site retains the early-development warning and dynamically selects eligible release APKs. Speed readings are supplementary, not calibrated; configure controls while parked. Amber/charcoal cover; shelf now fits six apps.

@@ -5,6 +5,7 @@ const apps = [
  {name:'FW Clicker',repo:'Fw-Clicker',icon:'FW C',theme:'clicker',category:'Touch & automation',coverTitle:'Clicker',coverLine:'A lighter touch',glyph:'pointer',early:true,description:'Advanced touch and gesture automation.',snapshot:{tag_name:'v0.1.14-alpha',prerelease:true,assets:[{name:'FW-Clicker-15.apk',browser_download_url:'https://github.com/sargteapot/Fw-Clicker/releases/download/v0.1.14-alpha/FW-Clicker-15.apk',size:734560}]}}
  ,{name:'FW Sales Tracker',repo:'Fw-Sales-Tracker',theme:'sales',category:'Sales & inventory',coverTitle:'Sales Tracker',coverLine:'Every sale tells a story',glyph:'ledger',early:true,description:'An offline sales and inventory ledger for products and services, with orders, stock, receipts and optional publishing royalties.',snapshot:{tag_name:'v0.5.1',prerelease:false,assets:[{name:'FW-Sales-Tracker-6.apk',browser_download_url:'https://github.com/sargteapot/Fw-Sales-Tracker/releases/download/v0.5.1/FW-Sales-Tracker-6.apk',size:1529834}]},developmentVersion:'0.5.1'}
  ,{name:'FW Fuel Tracker',repo:'Fw-Fuel',theme:'fuel',category:'Motoring & running costs',coverTitle:'Fuel Tracker',coverLine:'Every kilometre counts',glyph:'fuel',early:true,description:'An offline-first vehicle fuel and AdBlue log, with odometer readings, optional GPS, running costs, full-to-full fuel economy, JSON backups and CSV exports.',snapshot:null,developmentVersion:'0.2-alpha'}
+ ,{name:'FW Speedometer',repo:'Fw-Speedometer',theme:'speed',category:'Motoring & GPS',coverTitle:'Speedometer',coverLine:'Every journey, every kilometre',glyph:'speed',early:true,description:'A GPS speedometer with digital and analogue displays, vehicle profiles, trip statistics, configurable speed alerts and a floating speed display. Supplementary information only; not a calibrated vehicle speedometer. Set controls while parked.',snapshot:{tag_name:'v0.5-alpha',prerelease:true,assets:[{name:'FW-Speedometer-v0.5-alpha-code5.apk',browser_download_url:'https://github.com/sargteapot/Fw-Speedometer/releases/download/v0.5-alpha/FW-Speedometer-v0.5-alpha-code5.apk',size:44048}]},developmentVersion:'0.5-alpha'}
 ];
 const owner='sargteapot';
 function el(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value)n.textContent=value;return n;}
@@ -30,6 +31,7 @@ const glyphs={
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2M4 3l-2 3M20 3l2 3"/>',
  pointer:'<path d="m5 3 14 11-7 1-3 7-4-19Z"/><path d="M17 3v4M15 5h4M21 9l2-1"/>',
  fuel:'<path d="M3 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M2 21h14M5 6h8v6H5zM15 13h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0v-7l-4-4M19 8v3h3"/>',
+ speed:'<path d="M4 19a10 10 0 1 1 16 0M12 12l5-5M5 13h2M12 4v2M17 13h2M8 19h8"/><circle cx="12" cy="12" r="1.5"/>',
  ledger:'<rect x="5" y="3" width="15" height="18" rx="1"/><path d="M8 3v18M11 8h6M11 12h6M11 16h4M3 7h4M3 12h4M3 17h4"/>'
 };
 function makeCover(app,mini=false){
