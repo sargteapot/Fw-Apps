@@ -11,3 +11,6 @@ The collection uses the FW Author palette, serif headlines, illustrated CSS book
 
 ## FW Speedometer
 Added 9 December 2026: GPS speedometer, alpha v0.5-alpha, published release APK (code 5). The site retains the early-development warning and dynamically selects eligible release APKs. Speed readings are supplementary, not calibrated; configure controls while parked. Amber/charcoal cover; shelf now fits six apps.
+
+## Compact app catalogue — 9 December 2026
+Replaced literary book-cover graphics with actual product artwork, keeping Falcon Blue, navy, gold and serif headings. Six compact cards use full-width descriptions and compact download/release history controls. Hero uses a responsive icon mosaic. Driver, Timesheets, Sales, Fuel and Speedometer artwork copied from their repositories; Clicker uses product artwork from Drive Logos. Original images unchanged, square presentation via CSS. Existing live release lookup, alpha policy and demo enquiry preserved.
