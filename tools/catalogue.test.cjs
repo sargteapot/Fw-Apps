@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),{choices,newer}=require('../apps.js');
+const alpha={prerelease:true,versionName:'2.1-alpha'},stable={prerelease:false,versionName:'2.0'};
+assert.deepEqual(choices([alpha,stable]),{production:stable,preview:alpha});
+assert.equal(choices([stable,alpha]).preview,null);
+assert.equal(choices([]).production,undefined);
+assert.equal(choices([{prerelease:false,versionName:'2.1-alpha'}]).production,undefined);
+const feed=(sequence,payload,source)=>({data:{sequence},envelope:{payload},source});
+const old=feed(1,'a','Live'),current=feed(2,'b','Backup');
+assert.equal(newer(current,old),current);
+assert.equal(newer(old,current),current);
+assert.equal(newer(current,feed(2,'c','Live')),current);
+assert.equal(newer(current,null),current);
+assert.equal(newer(current,feed(2,'b','Live')).source,'Live');
+console.log('Release choices and rollback tests passed');
