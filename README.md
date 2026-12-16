@@ -1,10 +1,16 @@
 # FW Apps
 
-The Ford Walls application download hub at https://apps.fordwalls.co.nz.
+[FW Apps](https://apps.fordwalls.co.nz) is the public Android catalogue. The Hub publisher verifies eligible releases and signs the feed. The browser checks the pinned signature, expiry, release order and download URLs. Driver installation remains by arrangement.
 
-Official Android downloads for FW Driver, FW Timesheets, FW Clicker, FW Sales Tracker and FW Fuel Tracker, with future apps to follow.
+## Publishing and fallback
 
-The storefront is designed for GitHub Pages and links to stable APK release assets from the individual application repositories.
+- The production consumer lives in `apps.js`. Keep the approved key pinned here. The Hub template uses a placeholder for its interoperability tests.
+- The site checks the live feed, its saved copy and `catalogue-snapshot.json`. The newest valid copy wins. The time shown is New Zealand time. The site labels delayed or backup results and stops offering downloads if every copy is invalid or expired.
+- The daily [backup workflow](https://github.com/sargteapot/Fw-Apps/actions/workflows/refresh-backup.yml) checks the signed public catalogue and verifies release continuity before replacing the backup. It requests a Pages build only after a change. Check both the workflow and published site if the backup is close to expiry.
+- Run `node tools/catalogue.test.cjs` to check release choice and rollback handling. Run `node tools/refresh-backup.cjs path/to/catalogue-signed.json` with an approved signed feed to update the fallback locally.
+- A stable release and a newer preview can be offered together. The history for each app includes only its own signed entries. Do not infer a stable build from an alpha version label.
+
+## Historical design notes
 
 ## Falcon Blue literary edition
 The collection uses the FW Author palette, serif headlines, illustrated CSS book covers, responsive cards and explicit stable/preview/alpha release labels. Sales Tracker is in early development; a public v0.5.1 APK is available. Fuel Tracker is alpha (source version 0.2-alpha at 2026-12-09); no public release APK was found. Product maturity is explicit in apps.js (early flag) and does not automatically change when a GitHub release is marked non-prerelease. The catalogue enables downloads only when an eligible release asset exists. No debug artifacts are offered. Keep release fallbacks current in apps.js.
